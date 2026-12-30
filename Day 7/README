@@ -1,0 +1,194 @@
+# Day 7 – Week 1 Full Stack Development Training
+
+## 1. Overview
+
+Day 7 focused on applying the concepts learned throughout Week 1 by developing a practical full-stack mini-project named **SpendWise – Personal Expense Tracker**.
+
+The main objective was to understand React frontend development, FastAPI backend development, CRUD operations, and frontend-backend integration.
+
+## 2. Tasks Assigned
+
+- Build a mini full-stack application using Week 1 concepts.
+- Understand frontend-backend integration.
+- Learn React project structure and component organization.
+- Understand React lifecycle concepts.
+- Practice Python list CRUD operations.
+- Solve the Valid Parentheses problem.
+- Understand Linear Search vs Binary Search.
+- Document project work and prepare GitHub submission.
+
+## 3. Work Completed
+
+### 3.1 React Frontend Development
+
+Created a React application using Vite.
+
+Implemented:
+- Navigation bar.
+- Expense entry form.
+- Summary Cards.
+- Expense display cards.
+- Edit and Delete buttons.
+
+Used HTML, CSS, and JavaScript to build and style the user interface.
+
+### 3.2 React Concepts Learned
+
+- JSX and React components.
+- Component reusability.
+- Props and component communication.
+- State management using `useState`.
+- Lifecycle basics using `useEffect`.
+- Event handling.
+- Controlled form inputs.
+
+### 3.3 JavaScript Concepts Applied
+
+- `map()` – Display expense records.
+- `filter()` – Delete expense records.
+- `reduce()` – Calculate total spending.
+- Array and object manipulation.
+- Fetch API for frontend-backend communication.
+
+### 3.4 Backend Development Using FastAPI
+
+Created a backend application using FastAPI.
+
+Implemented:
+- FastAPI application setup.
+- Python virtual environment.
+- REST API endpoints.
+- Pydantic models for data validation.
+- Temporary expense storage using Python lists.
+- CORS middleware configuration.
+
+### 3.5 CRUD Operations
+
+Successfully implemented and tested all four CRUD operations:
+
+| Operation | HTTP Method | Functionality |
+|---|---|---|
+| Create | POST | Add a new expense |
+| Read | GET | Retrieve expenses |
+| Update | PUT | Edit an existing expense |
+| Delete | DELETE | Remove an expense |
+
+### 3.6 Frontend-Backend Integration
+
+Connected the React frontend with the FastAPI backend using JavaScript Fetch API.
+
+Successfully tested:
+- Retrieving expenses from the backend.
+- Adding new expenses.
+- Updating existing expenses.
+- Deleting expenses.
+- Updating summary calculations.
+
+### 3.7 Python List CRUD Practice
+
+Practiced the four basic operations using Python lists:
+
+- Create – `append()`
+- Read – `print()`
+- Update – Index assignment.
+- Delete – `remove()`
+
+Executed the Python program successfully.
+
+### 3.8 DSA Practice
+
+**Valid Parentheses**
+
+- Learned the Stack data structure.
+- Understood LIFO (Last In, First Out).
+- Practiced `append()` and `pop()`.
+- Implemented bracket matching using Python.
+
+**Linear Search vs Binary Search**
+
+- Learned how Linear Search checks elements sequentially.
+- Learned how Binary Search divides the search space.
+- Understood the importance of sorted data for Binary Search.
+- Practiced implementing both algorithms in Python.
+
+## 4. Technologies and Tools Used
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- React.js
+- Vite
+
+### Backend
+- Python
+- FastAPI
+- Uvicorn
+- Pydantic
+
+### Development Tools
+- Visual Studio Code
+- Postman
+- Git
+- GitHub
+
+## 5. Project Structure
+
+```text
+SpendWise/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   └── SummaryCards.jsx
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   └── package.json
+│
+├── backend/
+│   ├── main.py
+│   └── requirements.txt
+│
+└── README.md
+```
+
+## 6. Learning Outcomes
+
+- Gained practical experience in React frontend development.
+- Understood component-based application structure.
+- Learned state management and component communication.
+- Developed REST APIs using FastAPI.
+- Understood HTTP methods and CRUD operations.
+- Successfully integrated React with FastAPI.
+- Practiced Python list operations.
+- Improved problem-solving skills through DSA exercises.
+
+## 7. Current Limitations
+
+- Expense data is stored in a temporary Python list.
+- Data resets when the backend server restarts.
+- Database integration is not implemented.
+- User authentication is not implemented.
+
+## 8. Work Remaining
+
+- Final GitHub repository upload and verification.
+- Complete final project documentation and screenshot organization.
+- Prepare the project presentation.
+
+## 9. Conclusion
+
+Day 7 provided practical experience in combining frontend and backend technologies to build a functional full-stack application.
+
+Through the SpendWise project, I gained hands-on experience with React, FastAPI, REST APIs, CRUD operations, and frontend-backend integration.
+
+The exercises in Python and DSA further strengthened my programming fundamentals and problem-solving skills.
+
+**Training:** Week 1 – Day 7
+
+**Mini Project:** SpendWise – Personal Expense Tracker
+
+**Author:** Harini Asodi
