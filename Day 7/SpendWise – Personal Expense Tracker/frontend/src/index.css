@@ -1,0 +1,37 @@
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+  font-weight: 400;
+  color: #25245c;
+  background: #f7f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+
+#root {
+  width: min(1126px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 32px 0; }
+h2 { font-size: 24px; }
+p { margin: 0 0 10px; }
+
+button, input, select { font: inherit; }
+
+@media (max-width: 640px) {
+  #root { padding: 12px; }
+  .navbar { padding: 14px 16px; }
+  .nav-links { gap: 12px; }
+  .expense-card { width: 100%; margin: 0; }
+  .expense-form { margin: 20px 0; }
+  .expense-form input, .expense-form select, .expense-form button { width: 100%; }
+}
