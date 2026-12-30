@@ -1,0 +1,70 @@
+.expense-card {
+  background-color: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.expense-card h2 { color: #222; }
+.expense-card h3 { color: #e63946; }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #25245c;
+  color: white;
+  border-radius: 10px;
+}
+
+.nav-links { display: flex; gap: 25px; }
+.nav-links a { color: white; text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: #c4b5fd; }
+
+.summary-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+.summary-card {
+  background-color: white;
+  color: #25245c;
+  padding: 20px;
+  width: 220px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.summary-card h3 { color: #666; margin-bottom: 15px; }
+.summary-card h2 { font-size: 28px; color: #25245c; }
+
+.expense-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px;
+}
+
+.expense-form input, .expense-form select {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.expense-form button {
+  background: #4543a0;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.expense-list { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
