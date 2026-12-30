@@ -1,1 +1,236 @@
 
+# SpendWise – Personal Expense Tracker 💰
+
+A full-stack personal expense tracking application built using React.js and FastAPI.
+
+## 📌 Project Overview
+
+SpendWise is a personal expense management application designed to help users track and manage their daily expenses.
+
+Users can add, view, edit, and delete expense records. The application also calculates total spending, the number of expenses, and average expense.
+
+This project demonstrates the practical implementation of frontend development, backend API development, CRUD operations, and frontend-backend integration.
+
+## ✨ Features
+
+- Add new expenses with title, amount, category, and date.
+- View all recorded expenses.
+- Edit existing expense details.
+- Delete expenses.
+- Select expense categories.
+- Calculate total spending.
+- Display total number of expenses.
+- Calculate average expense.
+- Dynamic frontend updates after CRUD operations.
+- React and FastAPI integration.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- React.js
+- Vite
+
+### Backend
+- Python
+- FastAPI
+- Uvicorn
+- Pydantic
+
+### Development Tools
+- Visual Studio Code
+- Git
+- GitHub
+- Postman
+
+## 📂 Project Structure
+
+```text
+SpendWise/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   └── SummaryCards.jsx
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── index.html
+│
+├── backend/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── screenshots/
+│   ├── 01-dashboard.webp
+│   ├── 02-add-expense.webp
+│   ├── 03-edit-delete.webp
+│   └── 04-fastapi-backend.webp
+│
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Visual Studio Code
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd SpendWise
+```
+
+### 2. Backend Setup
+
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open a second terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the React development server:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+`http://localhost:5173`
+
+## 🔗 API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/expenses` | Retrieve all expenses |
+| POST | `/expenses` | Add a new expense |
+| PUT | `/expenses/{expense_id}` | Update an existing expense |
+| DELETE | `/expenses/{expense_id}` | Delete an expense |
+
+## 🔄 Application Workflow
+
+1. The user interacts with the React frontend.
+2. React sends HTTP requests using Fetch API.
+3. FastAPI receives and processes the requests.
+4. The backend performs the requested CRUD operation.
+5. FastAPI returns JSON responses.
+6. React updates the interface using state.
+
+## 📸 Screenshots
+
+### 1. SpendWise Dashboard
+
+![SpendWise Dashboard](screenshots/01-dashboard.webp)
+
+### 2. Add Expense
+
+![Add Expense](screenshots/02-add-expense.webp)
+
+### 3. Edit and Delete Expenses
+
+![Edit and Delete](screenshots/03-edit-delete.webp)
+
+### 4. FastAPI Backend Documentation
+
+![FastAPI Documentation](screenshots/04-fastapi-backend.webp)
+
+## 📚 Concepts Implemented
+
+- React components and JSX.
+- Props and component communication.
+- State management using `useState`.
+- Lifecycle basics using `useEffect`.
+- JavaScript array methods: `map()`, `filter()`, and `reduce()`.
+- Controlled form inputs.
+- REST API development.
+- CRUD operations.
+- Fetch API.
+- JSON data exchange.
+- CORS configuration.
+- Pydantic data validation.
+
+## ⚠️ Current Limitations
+
+- Expense records are stored in a temporary Python list.
+- Data resets when the backend server restarts.
+- Database integration is not implemented.
+- User authentication is not implemented.
+
+## 🚀 Future Enhancements
+
+- Integrate SQLite or PostgreSQL for permanent data storage.
+- Implement user registration and login.
+- Add category-based expense filtering.
+- Generate monthly expense reports.
+- Add charts and spending analytics.
+- Improve responsive design.
+
+## 👩‍💻 Author
+
+**Harini Asodi**
+
+Project: SpendWise – Personal Expense Tracker
+
+Category: Full Stack Web Development
+
+Training: Week 1 – Day 7
+
+---
+
+*Developed as a practical full-stack learning project to gain hands-on experience with React.js, Python, FastAPI, and REST API integration.*
