@@ -135,7 +135,9 @@ Executed the Python program successfully.
 ## 5. Project Structure
 
 ```text
-SpendWise/
+SpendWise – Personal Expense Tracker/
+│
+├── .gitignore
 │
 ├── frontend/
 │   ├── src/
@@ -146,13 +148,19 @@ SpendWise/
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
+│   ├── eslint.config.js
+│   ├── index.html
 │   └── package.json
 │
-├── backend/
-│   ├── main.py
-│   └── requirements.txt
-│
-└── README.md
+└── backend/
+    ├── main.py
+    └── requirements.txt
+
+Python practice:
+Day 7/Python_problems/Day_7/
+├── list_crud.py
+├── linear_binary_search.py
+└── valid_paranthesis.py
 ```
 
 ## 6. Learning Outcomes
@@ -173,11 +181,14 @@ SpendWise/
 - Database integration is not implemented.
 - User authentication is not implemented.
 
-## 8. Work Remaining
+## 8. Submission Status
 
-- Final GitHub repository upload and verification.
-- Complete final project documentation and screenshot organization.
-- Prepare the project presentation.
+- Frontend source files and backend source files have been uploaded to the GitHub repository.
+- Python practice programs have been uploaded under `Day 7/Python_problems/Day_7/`.
+- A project-level `.gitignore` has been added to exclude generated and environment-specific files.
+- The four application screenshots have been identified from the earlier conversation; uploading them to the GitHub `Day 7/Screenshots/` folder is still pending.
+- The frontend `package-lock.json` upload is still pending.
+- Final repository and documentation verification remains to be completed.
 
 ## 9. Conclusion
 
