@@ -1,153 +1,65 @@
 import { useEffect, useState } from 'react'
-import './App.css'
-import Navbar from './components/Navbar'
-import SummaryCards from './components/SummaryCards'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Sidebar from './components/Sidebar'
+import Content from './components/Content'
 
-const API_URL = "http://127.0.0.1:8000/expenses"
+const API_URL = 'http://127.0.0.1:8000/expenses'
 
-function App() {
+export default function App() {
   const [expenses, setExpenses] = useState([])
-  const [title, setTitle] = useState("")
-  const [amount, setAmount] = useState("")
-  const [category, setCategory] = useState("Food")
-  const [date, setDate] = useState("")
+  const [title, setTitle] = useState('')
+  const [amount, setAmount] = useState('')
+  const [category, setCategory] = useState('Food')
+  const [date, setDate] = useState('')
   const [editId, setEditId] = useState(null)
+  const [activeView, setActiveView] = useState('dashboard')
 
   useEffect(() => {
-    fetch(API_URL)
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch expenses")
-        return response.json()
-      })
-      .then((data) => setExpenses(data))
-      .catch((error) => console.error("Fetch error:", error))
+    fetch(API_URL).then(r => r.json()).then(setExpenses).catch(console.error)
   }, [])
 
-  const total = expenses.reduce((sum, expense) => sum + Number(expense.amount), 0)
-  const count = expenses.length
-  const average = count > 0 ? total / count : 0
+  const total = expenses.reduce((sum, item) => sum + Number(item.amount), 0)
+  const resetForm = () => { setTitle(''); setAmount(''); setCategory('Food'); setDate(''); setEditId(null) }
 
-  const resetForm = () => {
-    setTitle("")
-    setAmount("")
-    setCategory("Food")
-    setDate("")
-    setEditId(null)
+  const addExpense = async () => {
+    if (!title.trim() || !amount || !date || Number(amount) <= 0) return alert('Enter valid expense details')
+    const response = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: title, amount: Number(amount), category, date }) })
+    if (!response.ok) return alert('Could not add expense')
+    const saved = await response.json()
+    setExpenses(old => [...old, saved]); resetForm()
   }
 
-  const handleAddExpense = async () => {
-    if (!title.trim() || !amount || !date || Number(amount) <= 0) {
-      alert("Please enter valid expense details")
-      return
-    }
-
-    const newExpense = { name: title, category, amount: Number(amount), date }
-
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newExpense)
-      })
-      if (!response.ok) throw new Error("Failed to add expense")
-      const savedExpense = await response.json()
-      setExpenses((previous) => [...previous, savedExpense])
-      resetForm()
-    } catch (error) {
-      console.error("Add error:", error)
-      alert("Could not add expense")
-    }
+  const updateExpense = async () => {
+    if (!title.trim() || !amount || !date || Number(amount) <= 0) return alert('Enter valid expense details')
+    const response = await fetch(`${API_URL}/${editId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: title, amount: Number(amount), category, date }) })
+    if (!response.ok) return alert('Could not update expense')
+    const saved = await response.json()
+    setExpenses(old => old.map(item => item.id === editId ? saved : item)); resetForm()
   }
 
-  const handleDeleteExpense = async (id) => {
-    try {
-      const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" })
-      if (!response.ok) throw new Error("Failed to delete expense")
-      setExpenses((previous) => previous.filter((expense) => expense.id !== id))
-      if (editId === id) resetForm()
-    } catch (error) {
-      console.error("Delete error:", error)
-      alert("Could not delete expense")
-    }
+  const editExpense = item => {
+    setEditId(item.id); setTitle(item.name); setAmount(String(item.amount)); setCategory(item.category); setDate(item.date || ''); setActiveView('expenses')
   }
 
-  const handleEditExpense = (expense) => {
-    setEditId(expense.id)
-    setTitle(expense.name)
-    setAmount(String(expense.amount))
-    setCategory(expense.category)
-    setDate(expense.date || "")
+  const deleteExpense = async id => {
+    const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' })
+    if (!response.ok) return alert('Could not delete expense')
+    setExpenses(old => old.filter(item => item.id !== id))
+    if (editId === id) resetForm()
   }
 
-  const handleUpdateExpense = async () => {
-    if (!title.trim() || !amount || !date || Number(amount) <= 0) {
-      alert("Please enter valid expense details")
-      return
-    }
-
-    const updatedExpense = { name: title, category, amount: Number(amount), date }
-
-    try {
-      const response = await fetch(`${API_URL}/${editId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedExpense)
-      })
-      if (!response.ok) throw new Error("Failed to update expense")
-      const savedExpense = await response.json()
-      setExpenses((previous) =>
-        previous.map((expense) => expense.id === editId ? savedExpense : expense)
-      )
-      resetForm()
-    } catch (error) {
-      console.error("Update error:", error)
-      alert("Could not update expense")
-    }
-  }
-
-  return (
-    <div>
-      <Navbar />
-      <h1>SpendWise</h1>
-      <SummaryCards total={total} count={count} average={average} />
-
-      <div className="expense-form">
-        <input type="text" placeholder="Enter expense title" value={title}
-          onChange={(e) => setTitle(e.target.value)} />
-        <input type="number" placeholder="Enter amount" value={amount}
-          onChange={(e) => setAmount(e.target.value)} />
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="Food">Food</option>
-          <option value="Travel">Travel</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Education">Education</option>
-          <option value="Other">Other</option>
-        </select>
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        <button onClick={editId === null ? handleAddExpense : handleUpdateExpense}>
-          {editId === null ? "Add Expense" : "Save Changes"}
-        </button>
-        {editId !== null && <button onClick={resetForm}>Cancel</button>}
-      </div>
-
-      <div className="expense-list">
-        {expenses.length === 0 ? (
-          <p>No expenses found. Add your first expense!</p>
-        ) : (
-          expenses.map((expense) => (
-            <div className="expense-card" key={expense.id}>
-              <h2>{expense.name}</h2>
-              <p>Category: {expense.category}</p>
-              <h3>₹{expense.amount}</h3>
-              <p>Date: {expense.date}</p>
-              <button onClick={() => handleEditExpense(expense)}>Edit</button>
-              <button onClick={() => handleDeleteExpense(expense.id)}>Delete</button>
-            </div>
-          ))
-        )}
-      </div>
+  return <div className="min-h-screen bg-slate-100 text-slate-800">
+    <Header />
+    <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
+      <Sidebar activeView={activeView} onNavigate={setActiveView} />
+      <main className="min-w-0 flex-1">
+        <Content activeView={activeView} expenses={expenses} total={total} count={expenses.length} average={expenses.length ? total / expenses.length : 0}
+          title={title} amount={amount} category={category} date={date} editId={editId}
+          setTitle={setTitle} setAmount={setAmount} setCategory={setCategory} setDate={setDate}
+          onAdd={addExpense} onUpdate={updateExpense} onCancel={resetForm} onEdit={editExpense} onDelete={deleteExpense} />
+      </main>
     </div>
-  )
+    <Footer />
+  </div>
 }
-
-export default App
