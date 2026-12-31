@@ -1,1 +1,91 @@
 
+
+# Day 8 – React Component Refactoring & UI Improvement
+
+## 📝 Overview
+
+Continued the Week 1 project by refactoring the React application into reusable components, improving the project structure, learning Props and State, and enhancing the UI using Tailwind CSS.
+
+## 🎯 Tasks Assigned
+
+- Refactor the project into reusable React components.
+- Create Header, Footer, Sidebar, and Content components.
+- Organize the project folder structure.
+- Learn React Props.
+- Learn React State using `useState`.
+- Improve the UI using Tailwind CSS.
+
+## 📚 Learning Resources
+
+### YouTube Topics
+- React Components Tutorial
+- React Props vs State
+- Tailwind CSS Crash Course
+- React Folder Structure Best Practices
+
+### Recommended Channels
+- Codevolution
+- Web Dev Simplified
+- Traversy Media
+- Programming with Mosh
+
+## 💡 Concepts Learned
+
+- Why reusable components matter.
+- Component-based architecture.
+- React rendering process.
+- Clean folder organization.
+- Why Tailwind CSS is popular.
+- Difference between Props and State.
+- Using `useState` to manage component state.
+
+## 💻 Practical Implementation
+
+Worked on the Week 1 project, **SpendWise – Personal Expense Tracker**.
+
+- Refactored the application into reusable React components.
+- Created Header, Footer, Sidebar, and Content components.
+- Organized the component files into a clean folder structure.
+- Used Props to pass data and functions between components.
+- Used State (`useState`) to manage application data and UI interactions.
+- Improved the interface using Tailwind CSS.
+
+## 🐍 Python / Backend Practice
+
+**Topic: List vs Dictionary**
+
+Learned the differences between Python Lists and Dictionaries.
+
+**Coding Task:** Write a function to count duplicate values.
+
+## ⚛️ Frontend / React Practice
+
+- Difference between Props and State.
+- Why do we split components?
+- Understanding reusable component architecture.
+
+## 🧩 Problem Solving / DSA
+
+1. Two Sum
+2. Remove Duplicate Elements
+
+## 📦 Deliverables
+
+- Refactored React project.
+- Reusable React components.
+- Improved UI using Tailwind CSS.
+- Updated GitHub repository.
+
+## 📌 Key Takeaways
+
+- Understood the importance of reusable React components.
+- Learned how Props and State work.
+- Practised organizing a React project.
+- Improved UI styling using Tailwind CSS.
+- Continued development of the SpendWise project.
+
+## ✅ Status
+
+**Day 8 – Completed**
+
+
